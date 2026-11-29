@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hero Code + Souris</title>
+  <title>Ikréa - Créateurs de présence digitale</title>
   <style>
     * {
       margin: 0;
@@ -12,9 +12,9 @@
     }
 
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: #0a0a0f;
-      color: white;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: #000000;
       overflow-x: hidden;
     }
 
@@ -25,180 +25,268 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: radial-gradient(ellipse at center, #111827 0%, #0a0a0f 70%);
     }
 
-    /* Canvas pour les particules */
+    /* Canvas pour les particules noires */
     #particles {
       position: absolute;
       inset: 0;
       z-index: 1;
     }
 
-    /* Contenu */
-    .hero-content {
+    /* Contenu central */
+    .content {
       position: relative;
       z-index: 10;
       text-align: center;
-      max-width: 800px;
       padding: 0 24px;
     }
 
-    .hero-content h1 {
-      font-size: clamp(2.4rem, 6vw, 4.2rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 1.2rem;
-      background: linear-gradient(135deg, #fff 30%, #94a3b8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    /* Logo Ikréa */
+    .logo {
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 800;
+      letter-spacing: -3px;
+      line-height: 1;
+      margin-bottom: 1rem;
     }
 
-    .hero-content p {
-      font-size: 1.15rem;
-      color: #94a3b8;
-      margin-bottom: 2.5rem;
-      line-height: 1.6;
+    .logo .letter {
+      display: inline-block;
+      opacity: 0;
+      /* La transition gère l'animation d'assemblage */
+      transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.5s ease;
     }
 
+    /* Le I en bleu néon */
+    .logo .letter:first-child {
+      color: #0066ff;
+      text-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+    }
+
+    /* Le reste en noir */
+    .logo .letter:not(:first-child) {
+      color: #000000;
+    }
+
+    /* Slogan */
+    .slogan {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: #444444;
+      font-weight: 400;
+      letter-spacing: 1px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+      margin-bottom: 3rem;
+      cursor: default;
+    }
+
+    .slogan.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lettres individuelles du slogan pour l'animation au survol */
+    .slogan-letter {
+      display: inline-block;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    /* Boutons */
     .buttons {
       display: flex;
-      gap: 16px;
+      gap: 20px;
       justify-content: center;
       flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+    }
+
+    .buttons.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      padding: 14px 28px;
+      padding: 14px 32px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 1rem;
       text-decoration: none;
-      transition: all 0.25s ease;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: #3b82f6;
-      color: white;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary:hover {
-      background: #2563eb;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
-    }
-
-    .btn-secondary {
+      transition: all 0.3s ease;
+      border: 2px solid #000000;
+      color: #000000;
       background: transparent;
-      color: white;
-      border: 1px solid #334155;
     }
 
-    .btn-secondary:hover {
-      border-color: #64748b;
-      background: rgba(255, 255, 255, 0.05);
+    .btn:hover {
+      background: #0066ff;
+      border-color: #0066ff;
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px -5px rgba(0, 102, 255, 0.3);
     }
 
-    /* Curseur personnalisé */
-    .cursor {
-      position: fixed;
-      width: 18px;
-      height: 18px;
-      border: 2px solid #3b82f6;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: width 0.2s, height 0.2s, background 0.2s;
-      mix-blend-mode: difference;
+    .btn-outline {
+      border-color: #cccccc;
+      color: #333333;
     }
 
-    .cursor.hover {
-      width: 48px;
-      height: 48px;
-      background: rgba(59, 130, 246, 0.15);
+    .btn-outline:hover {
+      background: #0066ff;
+      border-color: #0066ff;
+      color: #ffffff;
     }
 
-    /* Sur mobile on cache le curseur custom */
+    /* Désactiver les animations complexes sur mobile pour la performance */
     @media (max-width: 768px) {
-      .cursor {
-        display: none;
-      }
+      .logo { letter-spacing: -1px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="cursor" id="cursor"></div>
-
   <section class="hero">
     <canvas id="particles"></canvas>
 
-    <div class="hero-content">
-      <h1>Sites web modernes<br>pensés pour performer</h1>
-      <p>Design soigné, code propre et expérience fluide.<br>Je crée des interfaces qui convertissent.</p>
+    <div class="content">
+      <!-- Logo avec chaque lettre dans un span pour l'animation -->
+      <h1 class="logo">
+        <span class="letter">I</span><span class="letter">k</span><span class="letter">r</span><span class="letter">é</span><span class="letter">a</span>
+      </h1>
       
-      <div class="buttons">
-        <a href="#contact" class="btn btn-primary">Discutons de votre projet</a>
-        <a href="#projets" class="btn btn-secondary">Voir mes réalisations</a>
+      <!-- Slogan (sera découpé en lettres par JS) -->
+      <p class="slogan" id="slogan">Créateurs de présence digitale</p>
+      
+      <div class="buttons" id="buttons">
+        <a href="#contact" class="btn">Discutons de votre projet</a>
+        <a href="#projets" class="btn btn-outline">Voir nos réalisations</a>
       </div>
     </div>
   </section>
 
   <script>
-    // ========== CURSEUR PERSONNALISÉ ==========
-    const cursor = document.getElementById('cursor');
+    // ==========================================
+    // 1. ANIMATION D'ASSEMBLAGE DU LOGO
+    // ==========================================
+    const letters = document.querySelectorAll('.logo .letter');
+    
+    // Positionner les lettres de façon aléatoire au départ
+    letters.forEach((letter) => {
+      const randomX = (Math.random() - 0.5) * 500; // Dispersion horizontale
+      const randomY = (Math.random() - 0.5) * 500; // Dispersion verticale
+      const randomRotate = (Math.random() - 0.5) * 120; // Rotation aléatoire
+      letter.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomRotate}deg)`;
+    });
+
+    // Déclencher l'assemblage après un court délai
+    setTimeout(() => {
+      letters.forEach((letter, index) => {
+        setTimeout(() => {
+          letter.style.opacity = '1';
+          letter.style.transform = 'translate(0, 0) rotate(0deg)';
+        }, index * 150); // Effet de cascade (chaque lettre arrive l'une après l'autre)
+      });
+    }, 300);
+
+    // ==========================================
+    // 2. APPARITION DU SLOGAN ET DES BOUTONS
+    // ==========================================
+    setTimeout(() => {
+      document.getElementById('slogan').classList.add('visible');
+      document.getElementById('buttons').classList.add('visible');
+      initSloganHoverEffect(); // Activer l'effet de survol du slogan
+    }, 2200); // Attend la fin de l'animation du logo
+
+    // ==========================================
+    // 3. EFFET INTERACTIF SUR LES LETTRES DU SLOGAN
+    // ==========================================
+    function initSloganHoverEffect() {
+      const slogan = document.getElementById('slogan');
+      const text = slogan.textContent;
+      slogan.innerHTML = ''; // Vider le texte brut
+
+      // Recréer le texte avec chaque lettre dans un <span>
+      [...text].forEach(char => {
+        const span = document.createElement('span');
+        span.textContent = char === ' ' ? '\u00A0' : char; // Conserver les espaces
+        span.className = 'slogan-letter';
+        slogan.appendChild(span);
+      });
+
+      const sloganLetters = slogan.querySelectorAll('.slogan-letter');
+
+      // Quand la souris bouge sur le slogan
+      slogan.addEventListener('mousemove', (e) => {
+        sloganLetters.forEach(letter => {
+          const rect = letter.getBoundingClientRect();
+          const letterX = rect.left + rect.width / 2;
+          const letterY = rect.top + rect.height / 2;
+          
+          // Distance entre la souris et le centre de la lettre
+          const distance = Math.hypot(e.clientX - letterX, e.clientY - letterY);
+          
+          // Si la souris est proche (moins de 40px), la lettre bouge
+          if (distance < 40) {
+            const force = (40 - distance) / 40; // Force entre 0 et 1
+            const moveY = -force * 10; // Monte jusqu'à 10px
+            const scale = 1 + force * 0.3; // Grossit jusqu'à 30%
+            letter.style.transform = `translateY(${moveY}px) scale(${scale})`;
+            letter.style.color = '#0066ff'; // Devient bleu au passage
+          } else {
+            letter.style.transform = 'translateY(0) scale(1)';
+            letter.style.color = '#444444';
+          }
+        });
+      });
+
+      // Réinitialiser quand la souris quitte le slogan
+      slogan.addEventListener('mouseleave', () => {
+        sloganLetters.forEach(letter => {
+          letter.style.transform = 'translateY(0) scale(1)';
+          letter.style.color = '#444444';
+        });
+      });
+    }
+
+    // ==========================================
+    // 4. PARTICULES NOIRES (Version épurée)
+    // ==========================================
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
     let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
 
     document.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
     });
 
-    // Animation fluide du curseur (lerp)
-    function animateCursor() {
-      cursorX += (mouseX - cursorX) * 0.18;
-      cursorY += (mouseY - cursorY) * 0.18;
-      cursor.style.left = cursorX + 'px';
-      cursor.style.top = cursorY + 'px';
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    // Agrandir le curseur sur les boutons
-    document.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-    });
-
-    // ========== PARTICULES QUI RÉAGISSENT À LA SOURIS ==========
-    const canvas = document.getElementById('particles');
-    const ctx = canvas.getContext('2d');
-    let width, height;
-    let particles = [];
-
     function resize() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', () => {
+      resize();
+      initParticles();
+    });
     resize();
 
     class Particle {
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.size = Math.random() * 2 + 0.5;
+        this.size = Math.random() * 1.5 + 0.5; // Petits points
         this.baseX = this.x;
         this.baseY = this.y;
-        this.density = Math.random() * 20 + 8;
-        this.color = `rgba(59, 130, 246, ${Math.random() * 0.5 + 0.15})`;
+        this.density = Math.random() * 15 + 5;
+        // Couleur noire avec opacité très faible pour l'élégance
+        this.color = `rgba(0, 0, 0, ${Math.random() * 0.15 + 0.05})`; 
       }
 
       draw() {
@@ -212,23 +300,22 @@
         const dx = mouseX - this.x;
         const dy = mouseY - this.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
-        const forceDirectionX = dx / distance;
-        const forceDirectionY = dy / distance;
-        const maxDistance = 140;
-        const force = (maxDistance - distance) / maxDistance;
-
+        const maxDistance = 120;
+        
         if (distance < maxDistance) {
-          this.x -= forceDirectionX * force * this.density * 0.6;
-          this.y -= forceDirectionY * force * this.density * 0.6;
+          const force = (maxDistance - distance) / maxDistance;
+          const forceDirectionX = dx / distance;
+          const forceDirectionY = dy / distance;
+          // Répulsion douce
+          this.x -= forceDirectionX * force * this.density * 0.5;
+          this.y -= forceDirectionY * force * this.density * 0.5;
         } else {
-          // Retour doux vers la position d'origine
+          // Retour à la position d'origine
           if (this.x !== this.baseX) {
-            const dx = this.x - this.baseX;
-            this.x -= dx / 18;
+            this.x -= (this.x - this.baseX) / 20;
           }
           if (this.y !== this.baseY) {
-            const dy = this.y - this.baseY;
-            this.y -= dy / 18;
+            this.y -= (this.y - this.baseY) / 20;
           }
         }
       }
@@ -236,31 +323,31 @@
 
     function initParticles() {
       particles = [];
-      const numberOfParticles = Math.floor((width * height) / 9000);
+      // Moins de particules sur fond blanc pour rester minimaliste
+      const numberOfParticles = Math.floor((width * height) / 12000); 
       for (let i = 0; i < numberOfParticles; i++) {
         particles.push(new Particle());
       }
     }
     initParticles();
-    window.addEventListener('resize', initParticles);
 
     function animateParticles() {
       ctx.clearRect(0, 0, width, height);
       
-      // Lignes entre particules proches
       for (let i = 0; i < particles.length; i++) {
         particles[i].update();
         particles[i].draw();
 
+        // Lignes de connexion très subtiles (noires)
         for (let j = i; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const distance = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < 100) {
+          if (distance < 90) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(59, 130, 246, ${0.12 * (1 - distance / 100)})`;
-            ctx.lineWidth = 0.6;
+            ctx.strokeStyle = `rgba(0, 0, 0, ${0.06 * (1 - distance / 90)})`;
+            ctx.lineWidth = 0.5;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
             ctx.stroke();
