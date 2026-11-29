@@ -1,228 +1,886 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iKréa - Créateurs de présence digitale</title>
-    <style>
-        /* CHARTE GRAPHIQUE iKRÉA */
-        :root {
-            --bleu-nuit: #0B1021;
-            --cyan: #00C4CC;
-            --orange: #E74C3C;
-            --vert: #8BC34A;
-            --blanc: #FFFFFF;
-            --fond-clair: #F4F7F9;
-            --gris-texte: #333333;
-            --rouge-vif: #D32F2F;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ikréa - Créateurs de présence Digitale</title>
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--fond-clair); color: var(--gris-texte); line-height: 1.6; }
+  <!-- ========== DÉBUT STYLE GLOBAL ========== -->
+  <style>
+    :root {
+      --bg-main: #FFFFFF;
+      --bg-dark: #0F172A;
+      --bg-light: #F8FAFC;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-light: #94A3B8;
+      --primary: #0066FF;       /* Bleu Néon (Marque, I et D) */
+      --accent: #F97316;        /* Orange Vif (Promo/Prix) */
+      --border: #E2E8F0;
+      --font-stack: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-        /* BANNIÈRE EN CONSTRUCTION + COMPTE À REBOURS */
-        .construction-banner {
-            background-color: var(--rouge-vif);
-            color: var(--blanc);
-            text-align: center;
-            padding: 15px 20px;
-            font-size: 24px;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
-            position: relative;
-            z-index: 100;
-        }
-        .countdown {
-            display: block;
-            font-size: 32px;
-            margin-top: 5px;
-            font-family: monospace;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        /* HEADER */
-        header { background-color: var(--bleu-nuit); padding: 20px 50px; display: flex; justify-content: center; align-items: center; border-bottom: 2px solid var(--cyan); }
-        .logo img { height: 70px; width: auto; }
+    body {
+      font-family: var(--font-stack);
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-        /* HERO SECTION */
-        .hero { background-color: var(--bleu-nuit); color: var(--blanc); text-align: center; padding: 60px 20px 80px 20px; }
-        .hero h1 { font-size: 48px; margin-bottom: 20px; line-height: 1.2; }
-        .hero h1 span { color: var(--cyan); }
-        .hero p { font-size: 20px; max-width: 700px; margin: 0 auto 40px auto; color: #d1d5db; }
-        
-        .btn { 
-            background-color: var(--orange); color: var(--blanc); padding: 18px 40px; 
-            text-decoration: none; font-size: 20px; font-weight: bold; border-radius: 50px; 
-            display: inline-block; transition: 0.3s; border: none; cursor: pointer;
-            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
-        }
-        .btn:hover { background-color: #c0392b; transform: translateY(-3px); box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6); }
+    /* --- HEADER --- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 5%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
 
-        /* SERVICES */
-        .services { padding: 80px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
-        .services h2 { font-size: 36px; color: var(--bleu-nuit); margin-bottom: 50px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
-        
-        .card { 
-            background: var(--blanc); padding: 40px 30px; border-radius: 15px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-top: 6px solid var(--cyan); 
-            text-align: left; transition: 0.3s;
-        }
-        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
-        .card h3 { color: var(--bleu-nuit); margin-bottom: 15px; font-size: 26px; }
-        .price { font-size: 42px; font-weight: 900; color: var(--cyan); margin-bottom: 25px; }
-        .price span { font-size: 18px; color: #666; font-weight: normal; }
-        
-        .card ul { list-style-type: none; }
-        .card ul li { margin-bottom: 15px; padding-left: 30px; position: relative; font-size: 16px; }
-        .card ul li::before { content: '✓'; color: var(--vert); position: absolute; left: 0; font-weight: 900; font-size: 18px; }
+    .brand { display: flex; flex-direction: column; }
 
-        /* FOOTER */
-        footer { background-color: #050812; color: #888; text-align: center; padding: 40px 20px; font-size: 14px; }
-        footer strong { color: var(--blanc); font-size: 16px; }
-        footer a { color: var(--cyan); text-decoration: none; }
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.2;
+    }
+    .logo .i { color: var(--primary); text-shadow: 0 0 15px rgba(0, 102, 255, 0.3); }
+    .logo .rest { color: var(--text-main); }
 
-        /* MODALE (Fenêtre pop-up) */
-        .modal-overlay {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(11, 16, 33, 0.8); z-index: 1000; justify-content: center; align-items: center;
-        }
-        .modal-content {
-            background: var(--blanc); padding: 40px; border-radius: 15px; text-align: center;
-            max-width: 400px; width: 90%; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            border-top: 6px solid var(--rouge-vif);
-        }
-        .modal-content h3 { color: var(--bleu-nuit); margin-bottom: 15px; font-size: 24px; }
-        .modal-content p { margin-bottom: 25px; color: #555; }
-        .modal-buttons { display: flex; flex-direction: column; gap: 10px; }
-        .modal-buttons a { 
-            padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; display: block;
-        }
-        .btn-appel { background-color: var(--vert); color: var(--blanc); }
-        .btn-whatsapp { background-color: var(--vert); color: var(--blanc); }
-        .btn-email { background-color: var(--vert); color: var(--blanc); }
-        .btn-close { background-color: #eee; color: #333; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; }
-    </style>
+    .header-slogan {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+    .header-slogan .d-blue { color: var(--primary); font-weight: 600; }
+
+    @media (max-width: 768px) {
+      .header-slogan { display: none; }
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 14px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover { color: var(--primary); }
+
+    /* --- HERO --- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 900px;
+    }
+
+    .hero-logo {
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 800;
+      letter-spacing: -3px;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-logo .letter {
+      display: inline-block;
+      opacity: 0;
+      transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.5s ease;
+    }
+    .hero-logo .letter:first-child {
+      color: var(--primary);
+      text-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+    }
+    .hero-logo .letter:not(:first-child) { color: var(--text-main); }
+
+    .hero-slogan {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: 1px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+      margin-bottom: 2.5rem;
+      cursor: default;
+    }
+    .hero-slogan.visible { opacity: 1; transform: translateY(0); }
+    
+    .slogan-letter {
+      display: inline-block;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .slogan-letter.letter-d-blue {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+    }
+    .hero-buttons.visible { opacity: 1; transform: translateY(0); }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 2px solid var(--text-main);
+      color: var(--text-main);
+      background: transparent;
+    }
+    .btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px -5px rgba(0, 102, 255, 0.3);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: 2px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: #0052CC;
+      border-color: #0052CC;
+    }
+
+    /* --- SECTIONS GÉNÉRALES --- */
+    .section {
+      padding: 80px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-dark {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      max-width: 100%;
+    }
+    .section-dark h2, .section-dark p { color: #FFFFFF; }
+    .section-dark p { color: var(--text-light); }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+      text-align: center;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 50px;
+    }
+
+    /* --- PHILOSOPHIE --- */
+    .philosophy-box {
+      background: var(--bg-light);
+      border-left: 4px solid var(--primary);
+      padding: 32px;
+      border-radius: 0 12px 12px 0;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    /* --- AUDIT IA --- */
+    .audit-box {
+      background: var(--bg-dark);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      color: white;
+      margin-bottom: 60px;
+    }
+    .audit-box h3 { font-size: 24px; margin-bottom: 12px; }
+    .audit-box p { color: var(--text-light); margin-bottom: 24px; }
+    .audit-form {
+      display: flex;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .audit-input {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-size: 1rem;
+      outline: none;
+    }
+    .audit-input::placeholder { color: var(--text-light); }
+
+    /* --- PRIX --- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .pricing-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      background: #FFFFFF;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+    .pricing-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 10px 30px rgba(0, 102, 255, 0.1);
+    }
+    .promo-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .price {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 16px 0;
+    }
+    .price span { font-size: 16px; color: var(--text-muted); font-weight: 400; }
+    .feature-list {
+      list-style: none;
+      margin: 24px 0;
+      text-align: left;
+    }
+    .feature-list li {
+      padding: 8px 0;
+      color: var(--text-muted);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feature-list li::before {
+      content: '✓';
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* --- GITHUB --- */
+    .github-section {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .github-text { flex: 1; min-width: 300px; }
+    .github-visual {
+      flex: 1;
+      min-width: 300px;
+      background: #161B22;
+      border-radius: 12px;
+      padding: 24px;
+      font-family: monospace;
+      color: #7EE787;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* --- RÉALISATIONS & MÉDIAS (Placeholders) --- */
+    .grid-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .placeholder-item {
+      background: var(--bg-light);
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      height: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .placeholder-item:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(0, 102, 255, 0.05);
+    }
+    .placeholder-icon { font-size: 40px; margin-bottom: 12px; }
+
+    /* --- CONTACT --- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+    .contact-info-box {
+      background: var(--bg-light);
+      padding: 32px;
+      border-radius: 16px;
+    }
+    .contact-item {
+      margin-bottom: 24px;
+    }
+    .contact-item h4 {
+      font-size: 14px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .contact-item a, .contact-item p {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact-item a:hover { color: var(--primary); }
+
+    .contact-form-placeholder {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      background: #FAFAFA;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 60px 5% 30px;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 40px;
+    }
+    .footer-logo .logo .rest { color: #FFFFFF; }
+    .footer-links h4 { color: #FFFFFF; font-size: 16px; margin-bottom: 16px; }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover { color: var(--primary); }
+    .copyright { text-align: center; font-size: 13px; opacity: 0.7; }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      nav ul { display: none; } /* Hamburger menu à ajouter plus tard comme convenu */
+      .hero-logo { letter-spacing: -1px; }
+      .audit-form { flex-direction: column; }
+    }
+  </style>
+  <!-- ========== FIN STYLE GLOBAL ========== -->
 </head>
 <body>
 
-    <!-- BANNIÈRE ROUGE EN CONSTRUCTION -->
-    <div class="construction-banner">
-       Site en construction 
-        <span class="countdown" id="timer">12:00:00</span>
+  <!-- ========== DÉBUT HEADER ========== -->
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <span class="i">I</span><span class="rest">kréa</span>
+      </div>
+      <div class="header-slogan">Créateurs de présence <span class="d-blue">D</span>igitale</div>
     </div>
+    <nav>
+      <ul>
+        <li><a href="#philosophie" class="nav-link">Philosophie</a></li>
+        <li><a href="#audit" class="nav-link">Audit IA</a></li>
+        <li><a href="#offres" class="nav-link">Offres</a></li>
+        <li><a href="#realisations" class="nav-link">Réalisations</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- ========== FIN HEADER ========== -->
 
-    <header>
+  <!-- ========== DÉBUT HERO ========== -->
+  <section class="hero">
+    <canvas id="particles"></canvas>
+    <div class="hero-content">
+      <h1 class="hero-logo">
+        <span class="letter">I</span><span class="letter">k</span><span class="letter">r</span><span class="letter">é</span><span class="letter">a</span>
+      </h1>
+      <p class="hero-slogan" id="heroSlogan">Créateurs de présence Digitale</p>
+      <div class="hero-buttons" id="heroButtons">
+        <a href="#audit" class="btn btn-primary">Auditer mon site gratuitement</a>
+        <a href="#offres" class="btn">Voir nos offres</a>
+      </div>
+    </div>
+  </section>
+  <!-- ========== FIN HERO ========== -->
+
+  <!-- ========== DÉBUT PHILOSOPHIE ========== -->
+  <section id="philosophie" class="section">
+    <h2 class="section-title">Notre Philosophie</h2>
+    <div class="philosophy-box">
+      Chez Ikréa, nous croyons qu'une présence digitale d'exception ne devrait pas être un luxe. Nous auditons, réparons et refondons les sites web avec un design chic et professionnel, spécialisé dans les secteurs exigeants comme la <strong>décoration d'intérieur/extérieur</strong> et la <strong>location de yachts de luxe</strong>. 
+      <br><br>
+      Grâce à l'intelligence artificielle et à une approche proactive, nous identifions les sites vieillissants et proposons des maquettes gratuites sous 24h. Notre mission : vous offrir une qualité d'agence mondiale à des prix imbattables, avec une transparence totale.
+    </div>
+  </section>
+  <!-- ========== FIN PHILOSOPHIE ========== -->
+
+  <!-- ========== DÉBUT AUDIT IA ========== -->
+  <section id="audit" class="section">
+    <div class="audit-box">
+      <h3>🤖 Audit IA Gratuit de votre site</h3>
+      <p>Entrez votre nom de domaine et votre e-mail. Notre IA analyse votre site et vous envoie une maquette de ce que nous pouvons améliorer sous 24 heures.</p>
+      <form class="audit-form" onsubmit="event.preventDefault(); alert('Merci ! Vous recevrez votre maquette sous 24h.');">
+        <input type="text" class="audit-input" placeholder="www.votre-site.com" required>
+        <input type="email" class="audit-input" placeholder="votre@email.com" required>
+        <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer;">Recevoir ma maquette</button>
+      </form>
+    </div>
+  </section>
+  <!-- ========== FIN AUDIT IA ========== -->
+
+  <!-- ========== DÉBUT OFFRES ========== -->
+  <section id="offres" class="section" style="background: var(--bg-light); max-width: 100%;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 class="section-title">Des offres claires et imbattables</h2>
+      <p class="section-subtitle">Pas de frais cachés. Choisissez la formule qui correspond à vos ambitions.</p>
+      
+      <div class="pricing-grid">
+        <!-- Offre 1 -->
+        <div class="pricing-card">
+          <h3>Audit & Conseil IA</h3>
+          <div class="price">0€ <span>Gratuit</span></div>
+          <p style="color: var(--text-muted); font-size: 15px;">Pour savoir exactement ce dont votre site a besoin.</p>
+          <ul class="feature-list">
+            <li>Analyse automatique par IA</li>
+            <li>Rapport de réparation ou refonte</li>
+            <li>Recommandations SEO</li>
+          </ul>
+          <a href="#audit" class="btn" style="width:100%; text-align:center;">Lancer l'audit</a>
+        </div>
+
+        <!-- Offre 2 (Featured) -->
+        <div class="pricing-card featured">
+          <div class="promo-badge">Le plus demandé</div>
+          <h3>Refonte Complète</h3>
+          <div class="price">119€ <span>TTC (One-shot)</span></div>
+          <p style="color: var(--text-muted); font-size: 15px;">Un site neuf, moderne et animé, sans perdre votre identité.</p>
+          <ul class="feature-list">
+            <li>Vous gardez votre nom de domaine & emails</li>
+            <li>Retouche professionnelle de vos images</li>
+            <li>Réécriture et optimisation du contenu</li>
+            <li>Animations modernes (comme ce site)</li>
+            <li>Optimisation SEO de base</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" style="width:100%; text-align:center;">Commander la refonte</a>
+        </div>
+
+        <!-- Offre 3 -->
+        <div class="pricing-card">
+          <h3>Maintenance & Réseaux</h3>
+          <div class="price">59€ <span>/ mois</span></div>
+          <p style="color: var(--text-muted); font-size: 15px;">Pour rester au sommet des résultats Google et des réseaux.</p>
+          <ul class="feature-list">
+            <li>Mises à jour techniques régulières</li>
+            <li>1 Vidéo (Reel/Short) par semaine</li>
+            <li>Gestion et animation des réseaux sociaux</li>
+            <li>Support prioritaire 24h/24</li>
+          </ul>
+          <a href="#contact" class="btn" style="width:100%; text-align:center;">S'abonner</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========== FIN OFFRES ========== -->
+
+  <!-- ========== DÉBUT GITHUB ========== -->
+  <section class="section">
+    <h2 class="section-title">La puissance de GitHub à votre service</h2>
+    <p class="section-subtitle">Pourquoi votre site est-il sur GitHub ? Parce que c'est l'outil des professionnels.</p>
+    
+    <div class="github-section">
+      <div class="github-text">
+        <p style="margin-bottom: 16px; font-size: 1.1rem; color: var(--text-muted);">
+          GitHub est la plateforme de développement utilisée par les plus grandes marques mondiales (Google, Microsoft, Meta). En l'utilisant pour votre projet, nous vous offrons une <strong>transparence et une sécurité absolues</strong>.
+        </p>
+        <ul class="feature-list">
+          <li><strong>Votre propre branche :</strong> Vous pouvez tester des idées sans risque.</li>
+          <li><strong>Collaboration facile :</strong> Donnez votre avis directement sur le code ou le design.</li>
+          <li><strong>Zéro panique :</strong> Chaque modification est sauvegardée et réversible. Vous gardez le contrôle total.</li>
+        </ul>
+      </div>
+      <div class="github-visual">
+        $ git checkout -b idee-client-yacht<br>
+        Switched to a new branch 'idee-client-yacht'<br><br>
+        $ git commit -m "Ajout section vidéo luxe"<br>
+        [idee-client-yacht 4f8a2b] Ajout section vidéo luxe<br><br>
+        <span style="color: #FFFFFF;">// Votre site est entre de bonnes mains, <br>// et vous êtes aux commandes.</span>
+      </div>
+    </div>
+  </section>
+  <!-- ========== FIN GITHUB ========== -->
+
+  <!-- ========== DÉBUT RÉALISATIONS ========== -->
+  <section id="realisations" class="section" style="background: var(--bg-light); max-width: 100%;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 class="section-title">Nos Réalisations</h2>
+      <p class="section-subtitle">Des sites chic et professionnels pour des secteurs d'excellence.</p>
+      
+      <div class="grid-gallery">
+        <!-- Placeholder 1 -->
+        <div class="placeholder-item">
+          <div class="placeholder-icon">🏡</div>
+          <span>Site Décoration Intérieure</span>
+          <small style="font-weight:400; margin-top:8px;">(Remplacez par votre image)</small>
+        </div>
+        <!-- Placeholder 2 -->
+        <div class="placeholder-item">
+          <div class="placeholder-icon">🛥️</div>
+          <span>Location de Yacht de Luxe</span>
+          <small style="font-weight:400; margin-top:8px;">(Remplacez par votre image)</small>
+        </div>
+        <!-- Placeholder 3 -->
+        <div class="placeholder-item">
+          <div class="placeholder-icon">🏢</div>
+          <span>Site Vitrine Entreprise</span>
+          <small style="font-weight:400; margin-top:8px;">(Remplacez par votre image)</small>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========== FIN RÉALISATIONS ========== -->
+
+  <!-- ========== DÉBUT MÉDIAS ========== -->
+  <section id="medias" class="section">
+    <h2 class="section-title">Nos Créations Médias</h2>
+    <p class="section-subtitle">Reels, Shorts et vidéos promotionnelles que nous créons pour nos clients (inclus dans l'abonnement à 59€/mois).</p>
+    
+    <div class="grid-gallery">
+      <div class="placeholder-item" style="height: 400px; aspect-ratio: 9/16; max-width: 300px; margin: 0 auto;">
+        <div class="placeholder-icon">🎬</div>
+        <span>Short / Reel #1</span>
+        <small style="font-weight:400; margin-top:8px;">(Insérez votre vidéo ici)</small>
+      </div>
+      <div class="placeholder-item" style="height: 400px; aspect-ratio: 9/16; max-width: 300px; margin: 0 auto;">
+        <div class="placeholder-icon">🎬</div>
+        <span>Short / Reel #2</span>
+        <small style="font-weight:400; margin-top:8px;">(Insérez votre vidéo ici)</small>
+      </div>
+    </div>
+  </section>
+  <!-- ========== FIN MÉDIAS ========== -->
+
+  <!-- ========== DÉBUT CONTACT ========== -->
+  <section id="contact" class="section" style="background: var(--bg-light); max-width: 100%;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 class="section-title">Contactez-nous</h2>
+      <p class="section-subtitle">Disponibles 24h/24 et 7j/7 pour discuter de votre futur site.</p>
+      
+      <div class="contact-grid">
+        <div class="contact-info-box">
+          <div class="contact-item">
+            <h4>WhatsApp / Téléphone</h4>
+            <a href="https://wa.me/21654160502" target="_blank">+216 54 160 502</a>
+            <p style="font-size: 14px; font-weight: 400; color: var(--text-muted); margin-top: 4px;">Réponse garantie 24h/24</p>
+          </div>
+          <div class="contact-item">
+            <h4>E-mail</h4>
+            <a href="mailto:397bshtecommercial@gmail.com">397bshtecommercial@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <h4>Engagement</h4>
+            <p style="font-size: 16px; font-weight: 500;">Maquette personnalisée envoyée sous 24 heures après votre demande.</p>
+          </div>
+        </div>
+
+        <div class="contact-form-placeholder">
+          <h3 style="margin-bottom: 16px;">Formulaire de contact</h3>
+          <p style="color: var(--text-muted); margin-bottom: 24px;">
+            Ce formulaire est en cours de connexion à notre base de données sécurisée.<br>
+            En attendant, utilisez le bouton WhatsApp ou l'e-mail ci-contre pour une réponse immédiate.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin: 0 auto; opacity: 0.5;">
+            <input type="text" placeholder="Votre nom" disabled style="padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+            <input type="email" placeholder="Votre e-mail" disabled style="padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+            <textarea placeholder="Votre message" rows="4" disabled style="padding: 12px; border: 1px solid #ccc; border-radius: 8px;"></textarea>
+            <button class="btn btn-primary" disabled style="width: 100%; border: none; cursor: not-allowed;">Envoyer (Bientôt disponible)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========== FIN CONTACT ========== -->
+
+  <!-- ========== DÉBUT FOOTER ========== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
         <div class="logo">
-            <!-- N'oublie pas d'uploader ton logo sur GitHub et de garder le nom logo.png ou logo.jpg -->
-            <img src="IKREA_logo.jfif" alt="iKréa Logo">
+          <span class="i">I</span><span class="rest">kréa</span>
         </div>
-    </header>
+        <div class="header-slogan" style="color: var(--text-light);">Créateurs de présence <span style="color: var(--primary);">D</span>igitale</div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#philosophie">Philosophie</a></li>
+          <li><a href="#offres">Nos Offres</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+        </ul>
+      </div>
 
-    <section class="hero">
-        <h1>On crée votre digital,<br>vous créez votre <span>succès.</span></h1>
-        <p>Sites web, SEO, réseaux sociaux et contenus vidéo. La présence digitale premium pour les entreprises ambitieuses.</p>
-        <button class="btn" onclick="ouvrirModal()">Démarrer mon projet</button>
-    </section>
-
-    <section id="services" class="services">
-        <h2>Nos Offres</h2>
-        <div class="grid">
-            <!-- Offre 1 -->
-            <div class="card">
-                <h3>Création / Refonte de Site</h3>
-                <div class="price">120 €</div>
-                <ul>
-                    <li>Site 100% sur-mesure</li>
-                    <li>Optimisé Mobile & Tablette</li>
-                    <li>Design chic et professionnel</li>
-                    <li>Référencement SEO de base</li>
-                </ul>
-            </div>
-
-            <!-- Offre 2 -->
-            <div class="card" style="border-top-color: var(--orange);">
-                <h3>Abonnement Multimédia</h3>
-                <div class="price">60 € <span>/ mois</span></div>
-                <ul>
-                    <li>Gestion complète du site</li>
-                    <li>Réseaux sociaux & Google Maps</li>
-                    <li>4 vidéos Short / Réels par mois</li>
-                    <li>Posts, images retouchées, brochures</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p><strong>iKréa — Créateurs de présence digitale</strong></p>
-        <p style="margin-top: 10px;">📞 +216 54 160 502 | ✉️ 3971bs@gmail.com</p>
-        <p style="margin-top: 20px;">&copy; 2026 iKréa. Tous droits réservés.</p>
-    </footer>
-
-    <!-- FENÊTRE POP-UP (MODALE) -->
-    <div class="modal-overlay" id="contactModal">
-        <div class="modal-content">
-            <h3> En construction</h3>
-            <p>Le site est actuellement en cours de finalisation.<br><br>Vous pouvez nous contacter dès maintenant :</p>
-            
-            <div class="modal-buttons">
-                <a href="tel:+21654160502" class="btn-appel">📞 Appeler le +216 54 160 502</a>
-                <a href="https://wa.me/21654160502" target="_blank" class="btn-whatsapp">💬 WhatsApp</a>
-                <a href="mailto:3971bs@gmail.com" class="btn-email">✉️ Envoyer un Email</a>
-            </div>
-            
-            <button class="btn-close" onclick="fermerModal()">Fermer</button>
-        </div>
+      <div class="footer-links">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+        </ul>
+      </div>
     </div>
+    <div class="copyright">
+      © 2024 Ikréa. Tous droits réservés. Hébergé avec fierté sur GitHub.
+    </div>
+  </footer>
+  <!-- ========== FIN FOOTER ========== -->
 
-    <!-- SCRIPT POUR LE COMPTE À REBOURS ET LA MODALE -->
-    <script>
-        // --- 1. COMPTE À REBOURS 12 HEURES ---
-        let tempsRestant = 12 * 60 * 60; // 12 heures en secondes
+  <!-- ========== DÉBUT SCRIPT (Animations) ========== -->
+  <script>
+    // --- 1. ANIMATION D'ASSEMBLAGE DU LOGO DU HERO ---
+    const letters = document.querySelectorAll('.hero-logo .letter');
+    letters.forEach((letter) => {
+      const randomX = (Math.random() - 0.5) * 500;
+      const randomY = (Math.random() - 0.5) * 500;
+      const randomRotate = (Math.random() - 0.5) * 120;
+      letter.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomRotate}deg)`;
+    });
 
-        function mettreAJourCompteARebours() {
-            let heures = Math.floor(tempsRestant / 3600);
-            let minutes = Math.floor((tempsRestant % 3600) / 60);
-            let secondes = tempsRestant % 60;
+    setTimeout(() => {
+      letters.forEach((letter, index) => {
+        setTimeout(() => {
+          letter.style.opacity = '1';
+          letter.style.transform = 'translate(0, 0) rotate(0deg)';
+        }, index * 150);
+      });
+    }, 300);
 
-            // Formater en HH:MM:SS
-            heures = heures < 10 ? "0" + heures : heures;
-            minutes = minutes < 10 ? "0" + minutes : minutes;
-            secondes = secondes < 10 ? "0" + secondes : secondes;
+    // --- 2. APPARITION DU SLOGAN ET DES BOUTONS ---
+    setTimeout(() => {
+      document.getElementById('heroSlogan').classList.add('visible');
+      document.getElementById('heroButtons').classList.add('visible');
+      initSloganHoverEffect();
+    }, 2200);
 
-            document.getElementById("timer").textContent = heures + ":" + minutes + ":" + secondes;
+    // --- 3. EFFET INTERACTIF SUR LE SLOGAN (Avec le "D" bleu) ---
+    function initSloganHoverEffect() {
+      const slogan = document.getElementById('heroSlogan');
+      const text = slogan.textContent;
+      slogan.innerHTML = '';
 
-            if (tempsRestant > 0) {
-                tempsRestant--;
-            } else {
-                clearInterval(intervalle);
-                document.getElementById("timer").textContent = "00:00:00";
+      [...text].forEach(char => {
+        const span = document.createElement('span');
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.className = 'slogan-letter';
+        
+        // Si c'est la lettre D majuscule, on lui donne la classe bleue
+        if (char === 'D') {
+          span.classList.add('letter-d-blue');
+        }
+        
+        slogan.appendChild(span);
+      });
+
+      const sloganLetters = slogan.querySelectorAll('.slogan-letter');
+
+      slogan.addEventListener('mousemove', (e) => {
+        sloganLetters.forEach(letter => {
+          const rect = letter.getBoundingClientRect();
+          const letterX = rect.left + rect.width / 2;
+          const letterY = rect.top + rect.height / 2;
+          const distance = Math.hypot(e.clientX - letterX, e.clientY - letterY);
+          
+          if (distance < 40) {
+            const force = (40 - distance) / 40;
+            const moveY = -force * 10;
+            const scale = 1 + force * 0.3;
+            letter.style.transform = `translateY(${moveY}px) scale(${scale})`;
+            // On garde le bleu pour le D, sinon on met en bleu aussi au survol
+            if (!letter.classList.contains('letter-d-blue')) {
+                letter.style.color = '#0066FF';
             }
-        }
-
-        // Lancer le compte à rebours
-        mettreAJourCompteARebours();
-        let intervalle = setInterval(mettreAJourCompteARebours, 1000);
-
-        // --- 2. GESTION DE LA FENÊTRE POP-UP ---
-        function ouvrirModal() {
-            document.getElementById("contactModal").style.display = "flex";
-        }
-
-        function fermerModal() {
-            document.getElementById("contactModal").style.display = "none";
-        }
-
-        // Fermer si on clique en dehors de la fenêtre
-        window.onclick = function(event) {
-            let modal = document.getElementById("contactModal");
-            if (event.target == modal) {
-                fermerModal();
+          } else {
+            letter.style.transform = 'translateY(0) scale(1)';
+            if (!letter.classList.contains('letter-d-blue')) {
+                letter.style.color = '#64748B';
             }
+          }
+        });
+      });
+
+      slogan.addEventListener('mouseleave', () => {
+        sloganLetters.forEach(letter => {
+          letter.style.transform = 'translateY(0) scale(1)';
+          if (!letter.classList.contains('letter-d-blue')) {
+              letter.style.color = '#64748B';
+          }
+        });
+      });
+    }
+
+    // --- 4. PARTICULES NOIRES DISCRÈTES ---
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    let mouseX = 0, mouseY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', () => { resize(); initParticles(); });
+    resize();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.baseX = this.x;
+        this.baseY = this.y;
+        this.density = Math.random() * 15 + 5;
+        this.color = `rgba(0, 0, 0, ${Math.random() * 0.15 + 0.05})`;
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      update() {
+        const dx = mouseX - this.x;
+        const dy = mouseY - this.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const maxDistance = 120;
+        
+        if (distance < maxDistance) {
+          const force = (maxDistance - distance) / maxDistance;
+          const forceDirectionX = dx / distance;
+          const forceDirectionY = dy / distance;
+          this.x -= forceDirectionX * force * this.density * 0.5;
+          this.y -= forceDirectionY * force * this.density * 0.5;
+        } else {
+          if (this.x !== this.baseX) this.x -= (this.x - this.baseX) / 20;
+          if (this.y !== this.baseY) this.y -= (this.y - this.baseY) / 20;
         }
-    </script>
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      const numberOfParticles = Math.floor((width * height) / 12000);
+      for (let i = 0; i < numberOfParticles; i++) { particles.push(new Particle()); }
+    }
+    initParticles();
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        for (let j = i; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 90) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(0, 0, 0, ${0.06 * (1 - distance / 90)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+  <!-- ========== FIN SCRIPT ========== -->
+
 </body>
-</html></html>
+</html>
