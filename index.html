@@ -164,13 +164,13 @@
 
     .btn {
       display: inline-block;
-      padding: 14px 32px;
+      padding: 12px 28px;
       border-radius: 99px;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.9rem;
       text-decoration: none;
       transition: all 0.3s ease;
-      border: 2px solid var(--text-main);
+      border: 1px solid var(--text-main);
       color: var(--text-main);
       background: transparent;
     }
@@ -178,141 +178,151 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: 0 10px 25px -5px rgba(0, 102, 255, 0.3);
     }
     .btn-primary {
       background: var(--primary);
       color: white;
-      border: 2px solid var(--primary);
+      border: 1px solid var(--primary);
     }
     .btn-primary:hover {
       background: #0052CC;
       border-color: #0052CC;
     }
 
-    /* --- SECTIONS GÉNÉRALES --- */
+    /* --- SECTIONS GÉNÉRALES (Pleine largeur, collées sans espace blanc) --- */
     .section {
-      padding: 80px 5%;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 70px 5%;
+    }
+    .section-inner {
       max-width: 1200px;
       margin: 0 auto;
     }
-    .section-dark {
-      background: var(--bg-dark);
-      color: #FFFFFF;
-      max-width: 100%;
-    }
-    .section-dark h2, .section-dark p { color: #FFFFFF; }
-    .section-dark p { color: var(--text-light); }
+
+    /* Couleurs unies distinctes par bloc */
+    .bg-bloc-philosophie { background: #F4F7FB; }
+    .bg-bloc-audit       { background: #0F172A; color: #FFFFFF; }
+    .bg-bloc-offres      { background: #FFFFFF; }
+    .bg-bloc-github      { background: #EEF2F7; }
+    .bg-bloc-realisations{ background: #F9FAFB; }
+    .bg-bloc-medias      { background: #F0F5FA; }
+    .bg-bloc-contact     { background: #F5F7FA; }
 
     .section-title {
-      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
       font-weight: 800;
-      margin-bottom: 16px;
-      letter-spacing: -1px;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
       text-align: center;
     }
     .section-subtitle {
       text-align: center;
       color: var(--text-muted);
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       max-width: 700px;
-      margin: 0 auto 50px;
+      margin: 0 auto 40px;
     }
 
-    /* --- PHILOSOPHIE --- */
+    /* --- PHILOSOPHIE (Sans trait bleu à gauche, fond uni avec le bloc) --- */
     .philosophy-box {
-      background: var(--bg-light);
-      border-left: 4px solid var(--primary);
-      padding: 32px;
-      border-radius: 0 12px 12px 0;
-      font-size: 1.1rem;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 0.95rem;
       color: var(--text-main);
-      line-height: 1.8;
-      margin-bottom: 40px;
+      line-height: 1.75;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
     }
 
-    /* --- AUDIT IA --- */
+    /* --- AUDIT IA (Fond uni sur tout le bloc) --- */
     .audit-box {
-      background: var(--bg-dark);
-      border-radius: 20px;
-      padding: 40px;
+      background: transparent;
+      padding: 0;
       text-align: center;
       color: white;
-      margin-bottom: 60px;
+      max-width: 800px;
+      margin: 0 auto;
     }
-    .audit-box h3 { font-size: 24px; margin-bottom: 12px; }
-    .audit-box p { color: var(--text-light); margin-bottom: 24px; }
+    .audit-box h3 { font-size: 1.5rem; margin-bottom: 10px; }
+    .audit-box p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 24px; }
     .audit-form {
       display: flex;
       gap: 12px;
-      max-width: 500px;
+      max-width: 520px;
       margin: 0 auto;
       flex-wrap: wrap;
     }
     .audit-input {
       flex: 1;
-      padding: 14px 20px;
+      padding: 12px 18px;
       border-radius: 99px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
       color: white;
-      font-size: 1rem;
+      font-size: 0.9rem;
       outline: none;
     }
     .audit-input::placeholder { color: var(--text-light); }
 
-    /* --- PRIX --- */
+    /* --- PRIX (Fond harmonisé et cadre très fin 1px) --- */
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 24px;
-      margin-top: 40px;
+      margin-top: 20px;
     }
     .pricing-card {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 12px;
+      padding: 26px;
+      background: transparent;
       position: relative;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
     .pricing-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      transform: translateY(-4px);
+      border-color: var(--primary);
     }
     .pricing-card.featured {
-      border: 2px solid var(--primary);
-      box-shadow: 0 10px 30px rgba(0, 102, 255, 0.1);
+      border: 1px solid var(--primary);
+    }
+    .pricing-card h3 {
+      font-size: 1.15rem;
     }
     .promo-badge {
       position: absolute;
-      top: -12px;
-      right: 20px;
+      top: -11px;
+      right: 18px;
       background: var(--accent);
       color: white;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 6px 16px;
+      padding: 4px 12px;
       border-radius: 99px;
       text-transform: uppercase;
     }
     .price {
-      font-size: 42px;
+      font-size: 32px;
       font-weight: 800;
       color: var(--text-main);
-      margin: 16px 0;
+      margin: 12px 0;
     }
-    .price span { font-size: 16px; color: var(--text-muted); font-weight: 400; }
+    .price span { font-size: 14px; color: var(--text-muted); font-weight: 400; }
     .feature-list {
       list-style: none;
-      margin: 24px 0;
+      margin: 18px 0;
       text-align: left;
     }
     .feature-list li {
-      padding: 8px 0;
+      padding: 6px 0;
       color: var(--text-muted);
-      font-size: 15px;
+      font-size: 13.5px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -327,71 +337,73 @@
     .github-section {
       display: flex;
       align-items: center;
-      gap: 40px;
+      gap: 36px;
       flex-wrap: wrap;
     }
-    .github-text { flex: 1; min-width: 300px; }
+    .github-text { flex: 1; min-width: 280px; }
     .github-visual {
       flex: 1;
-      min-width: 300px;
+      min-width: 280px;
       background: #161B22;
-      border-radius: 12px;
-      padding: 24px;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      border-radius: 10px;
+      padding: 20px;
       font-family: monospace;
       color: #7EE787;
-      font-size: 14px;
+      font-size: 12.5px;
       line-height: 1.6;
     }
 
-    /* --- RÉALISATIONS & MÉDIAS (Placeholders) --- */
+    /* --- RÉALISATIONS & MÉDIAS (Cadre très fin 1px, fond transparent) --- */
     .grid-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
     }
     .placeholder-item {
-      background: var(--bg-light);
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      height: 250px;
+      background: transparent;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 10px;
+      height: 220px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
+      font-size: 0.9rem;
       font-weight: 600;
       transition: all 0.3s ease;
     }
     .placeholder-item:hover {
       border-color: var(--primary);
       color: var(--primary);
-      background: rgba(0, 102, 255, 0.05);
     }
-    .placeholder-icon { font-size: 40px; margin-bottom: 12px; }
+    .placeholder-icon { font-size: 32px; margin-bottom: 10px; }
 
-    /* --- CONTACT --- */
+    /* --- CONTACT (Cadre très fin 1px, fond transparent) --- */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 32px;
     }
     .contact-info-box {
-      background: var(--bg-light);
-      padding: 32px;
-      border-radius: 16px;
+      background: transparent;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      padding: 26px;
+      border-radius: 12px;
     }
     .contact-item {
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .contact-item h4 {
-      font-size: 14px;
+      font-size: 12px;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-bottom: 8px;
-      letter-spacing: 1px;
+      margin-bottom: 6px;
+      letter-spacing: 0.8px;
     }
     .contact-item a, .contact-item p {
-      font-size: 1.2rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--text-main);
       text-decoration: none;
@@ -400,11 +412,14 @@
     .contact-item a:hover { color: var(--primary); }
 
     .contact-form-placeholder {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 12px;
+      padding: 26px;
       text-align: center;
-      background: #FAFAFA;
+      background: transparent;
+    }
+    .contact-form-placeholder h3 {
+      font-size: 1.15rem;
     }
 
     /* --- FOOTER --- */
@@ -476,41 +491,45 @@
       </h1>
       <p class="hero-slogan" id="heroSlogan">Créateurs de présence Digitale</p>
       <div class="hero-buttons" id="heroButtons">
-        <a href="#audit" class="btn btn-primary">Auditer mon site gratuitement</a>
-        <a href="#offres" class="btn">Voir nos offres</a>
+        <a href="#audit" class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem; border-width: 2px;">Auditer mon site gratuitement</a>
+        <a href="#offres" class="btn" style="padding: 14px 32px; font-size: 1rem; border-width: 2px;">Voir nos offres</a>
       </div>
     </div>
   </section>
   <!-- ========== FIN HERO ========== -->
 
   <!-- ========== DÉBUT PHILOSOPHIE ========== -->
-  <section id="philosophie" class="section">
-    <h2 class="section-title">Notre Philosophie</h2>
-    <div class="philosophy-box">
-      Chez Ikréa, nous croyons qu'une présence digitale d'exception ne devrait pas être un luxe. Nous auditons, réparons et refondons les sites web avec un design chic et professionnel, spécialisé dans les secteurs exigeants comme la <strong>décoration d'intérieur/extérieur</strong> et la <strong>location de yachts de luxe</strong>. 
-      <br><br>
-      Grâce à l'intelligence artificielle et à une approche proactive, nous identifions les sites vieillissants et proposons des maquettes gratuites sous 24h. Notre mission : vous offrir une qualité d'agence mondiale à des prix imbattables, avec une transparence totale.
+  <section id="philosophie" class="section bg-bloc-philosophie">
+    <div class="section-inner">
+      <h2 class="section-title">Notre Philosophie</h2>
+      <div class="philosophy-box">
+        Chez Ikréa, nous croyons qu'une présence digitale d'exception ne devrait pas être un luxe. Nous auditons, réparons et refondons les sites web avec un design chic et professionnel, spécialisé dans les secteurs exigeants comme la <strong>décoration d'intérieur/extérieur</strong> et la <strong>location de yachts de luxe</strong>. 
+        <br><br>
+        Grâce à l'intelligence artificielle et à une approche proactive, nous identifions les sites vieillissants et proposons des maquettes gratuites sous 24h. Notre mission : vous offrir une qualité d'agence mondiale à des prix imbattables, avec une transparence totale.
+      </div>
     </div>
   </section>
   <!-- ========== FIN PHILOSOPHIE ========== -->
 
   <!-- ========== DÉBUT AUDIT IA ========== -->
-  <section id="audit" class="section">
-    <div class="audit-box">
-      <h3>🤖 Audit IA Gratuit de votre site</h3>
-      <p>Entrez votre nom de domaine et votre e-mail. Notre IA analyse votre site et vous envoie une maquette de ce que nous pouvons améliorer sous 24 heures.</p>
-      <form class="audit-form" onsubmit="event.preventDefault(); alert('Merci ! Vous recevrez votre maquette sous 24h.');">
-        <input type="text" class="audit-input" placeholder="www.votre-site.com" required>
-        <input type="email" class="audit-input" placeholder="votre@email.com" required>
-        <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer;">Recevoir ma maquette</button>
-      </form>
+  <section id="audit" class="section bg-bloc-audit">
+    <div class="section-inner">
+      <div class="audit-box">
+        <h3>🤖 Audit IA Gratuit de votre site</h3>
+        <p>Entrez votre nom de domaine et votre e-mail. Notre IA analyse votre site et vous envoie une maquette de ce que nous pouvons améliorer sous 24 heures.</p>
+        <form class="audit-form" onsubmit="event.preventDefault(); alert('Merci ! Vous recevrez votre maquette sous 24h.');">
+          <input type="text" class="audit-input" placeholder="www.votre-site.com" required>
+          <input type="email" class="audit-input" placeholder="votre@email.com" required>
+          <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer;">Recevoir ma maquette</button>
+        </form>
+      </div>
     </div>
   </section>
   <!-- ========== FIN AUDIT IA ========== -->
 
   <!-- ========== DÉBUT OFFRES ========== -->
-  <section id="offres" class="section" style="background: var(--bg-light); max-width: 100%;">
-    <div style="max-width: 1200px; margin: 0 auto;">
+  <section id="offres" class="section bg-bloc-offres">
+    <div class="section-inner">
       <h2 class="section-title">Des offres claires et imbattables</h2>
       <p class="section-subtitle">Pas de frais cachés. Choisissez la formule qui correspond à vos ambitions.</p>
       
@@ -519,7 +538,7 @@
         <div class="pricing-card">
           <h3>Audit & Conseil IA</h3>
           <div class="price">0€ <span>Gratuit</span></div>
-          <p style="color: var(--text-muted); font-size: 15px;">Pour savoir exactement ce dont votre site a besoin.</p>
+          <p style="color: var(--text-muted); font-size: 13.5px;">Pour savoir exactement ce dont votre site a besoin.</p>
           <ul class="feature-list">
             <li>Analyse automatique par IA</li>
             <li>Rapport de réparation ou refonte</li>
@@ -533,7 +552,7 @@
           <div class="promo-badge">Le plus demandé</div>
           <h3>Refonte Complète</h3>
           <div class="price">119€ <span>TTC (One-shot)</span></div>
-          <p style="color: var(--text-muted); font-size: 15px;">Un site neuf, moderne et animé, sans perdre votre identité.</p>
+          <p style="color: var(--text-muted); font-size: 13.5px;">Un site neuf, moderne et animé, sans perdre votre identité.</p>
           <ul class="feature-list">
             <li>Vous gardez votre nom de domaine & emails</li>
             <li>Retouche professionnelle de vos images</li>
@@ -548,7 +567,7 @@
         <div class="pricing-card">
           <h3>Maintenance & Réseaux</h3>
           <div class="price">59€ <span>/ mois</span></div>
-          <p style="color: var(--text-muted); font-size: 15px;">Pour rester au sommet des résultats Google et des réseaux.</p>
+          <p style="color: var(--text-muted); font-size: 13.5px;">Pour rester au sommet des résultats Google et des réseaux.</p>
           <ul class="feature-list">
             <li>Mises à jour techniques régulières</li>
             <li>1 Vidéo (Reel/Short) par semaine</li>
@@ -563,35 +582,37 @@
   <!-- ========== FIN OFFRES ========== -->
 
   <!-- ========== DÉBUT GITHUB ========== -->
-  <section class="section">
-    <h2 class="section-title">La puissance de GitHub à votre service</h2>
-    <p class="section-subtitle">Pourquoi votre site est-il sur GitHub ? Parce que c'est l'outil des professionnels.</p>
-    
-    <div class="github-section">
-      <div class="github-text">
-        <p style="margin-bottom: 16px; font-size: 1.1rem; color: var(--text-muted);">
-          GitHub est la plateforme de développement utilisée par les plus grandes marques mondiales (Google, Microsoft, Meta). En l'utilisant pour votre projet, nous vous offrons une <strong>transparence et une sécurité absolues</strong>.
-        </p>
-        <ul class="feature-list">
-          <li><strong>Votre propre branche :</strong> Vous pouvez tester des idées sans risque.</li>
-          <li><strong>Collaboration facile :</strong> Donnez votre avis directement sur le code ou le design.</li>
-          <li><strong>Zéro panique :</strong> Chaque modification est sauvegardée et réversible. Vous gardez le contrôle total.</li>
-        </ul>
-      </div>
-      <div class="github-visual">
-        $ git checkout -b idee-client-yacht<br>
-        Switched to a new branch 'idee-client-yacht'<br><br>
-        $ git commit -m "Ajout section vidéo luxe"<br>
-        [idee-client-yacht 4f8a2b] Ajout section vidéo luxe<br><br>
-        <span style="color: #FFFFFF;">// Votre site est entre de bonnes mains, <br>// et vous êtes aux commandes.</span>
+  <section class="section bg-bloc-github">
+    <div class="section-inner">
+      <h2 class="section-title">La puissance de GitHub à votre service</h2>
+      <p class="section-subtitle">Pourquoi votre site est-il sur GitHub ? Parce que c'est l'outil des professionnels.</p>
+      
+      <div class="github-section">
+        <div class="github-text">
+          <p style="margin-bottom: 14px; font-size: 0.95rem; color: var(--text-muted);">
+            GitHub est la plateforme de développement utilisée par les plus grandes marques mondiales (Google, Microsoft, Meta). En l'utilisant pour votre projet, nous vous offrons une <strong>transparence et une sécurité absolues</strong>.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Votre propre branche :</strong> Vous pouvez tester des idées sans risque.</li>
+            <li><strong>Collaboration facile :</strong> Donnez votre avis directement sur le code ou le design.</li>
+            <li><strong>Zéro panique :</strong> Chaque modification est sauvegardée et réversible. Vous gardez le contrôle total.</li>
+          </ul>
+        </div>
+        <div class="github-visual">
+          $ git checkout -b idee-client-yacht<br>
+          Switched to a new branch 'idee-client-yacht'<br><br>
+          $ git commit -m "Ajout section vidéo luxe"<br>
+          [idee-client-yacht 4f8a2b] Ajout section vidéo luxe<br><br>
+          <span style="color: #FFFFFF;">// Votre site est entre de bonnes mains, <br>// et vous êtes aux commandes.</span>
+        </div>
       </div>
     </div>
   </section>
   <!-- ========== FIN GITHUB ========== -->
 
   <!-- ========== DÉBUT RÉALISATIONS ========== -->
-  <section id="realisations" class="section" style="background: var(--bg-light); max-width: 100%;">
-    <div style="max-width: 1200px; margin: 0 auto;">
+  <section id="realisations" class="section bg-bloc-realisations">
+    <div class="section-inner">
       <h2 class="section-title">Nos Réalisations</h2>
       <p class="section-subtitle">Des sites chic et professionnels pour des secteurs d'excellence.</p>
       
@@ -600,19 +621,19 @@
         <div class="placeholder-item">
           <div class="placeholder-icon">🏡</div>
           <span>Site Décoration Intérieure</span>
-          <small style="font-weight:400; margin-top:8px;">(Remplacez par votre image)</small>
+          <small style="font-weight:400; margin-top:6px; font-size:12px;">(Remplacez par votre image)</small>
         </div>
         <!-- Placeholder 2 -->
         <div class="placeholder-item">
           <div class="placeholder-icon">🛥️</div>
           <span>Location de Yacht de Luxe</span>
-          <small style="font-weight:400; margin-top:8px;">(Remplacez par votre image)</small>
+          <small style="font-weight:400; margin-top:6px; font-size:12px;">(Remplacez par votre image)</small>
         </div>
         <!-- Placeholder 3 -->
         <div class="placeholder-item">
           <div class="placeholder-icon">🏢</div>
           <span>Site Vitrine Entreprise</span>
-          <small style="font-weight:400; margin-top:8px;">(Remplacez par votre image)</small>
+          <small style="font-weight:400; margin-top:6px; font-size:12px;">(Remplacez par votre image)</small>
         </div>
       </div>
     </div>
@@ -620,28 +641,30 @@
   <!-- ========== FIN RÉALISATIONS ========== -->
 
   <!-- ========== DÉBUT MÉDIAS ========== -->
-  <section id="medias" class="section">
-    <h2 class="section-title">Nos Créations Médias</h2>
-    <p class="section-subtitle">Reels, Shorts et vidéos promotionnelles que nous créons pour nos clients (inclus dans l'abonnement à 59€/mois).</p>
-    
-    <div class="grid-gallery">
-      <div class="placeholder-item" style="height: 400px; aspect-ratio: 9/16; max-width: 300px; margin: 0 auto;">
-        <div class="placeholder-icon">🎬</div>
-        <span>Short / Reel #1</span>
-        <small style="font-weight:400; margin-top:8px;">(Insérez votre vidéo ici)</small>
-      </div>
-      <div class="placeholder-item" style="height: 400px; aspect-ratio: 9/16; max-width: 300px; margin: 0 auto;">
-        <div class="placeholder-icon">🎬</div>
-        <span>Short / Reel #2</span>
-        <small style="font-weight:400; margin-top:8px;">(Insérez votre vidéo ici)</small>
+  <section id="medias" class="section bg-bloc-medias">
+    <div class="section-inner">
+      <h2 class="section-title">Nos Créations Médias</h2>
+      <p class="section-subtitle">Reels, Shorts et vidéos promotionnelles que nous créons pour nos clients (inclus dans l'abonnement à 59€/mois).</p>
+      
+      <div class="grid-gallery">
+        <div class="placeholder-item" style="height: 360px; aspect-ratio: 9/16; max-width: 270px; margin: 0 auto;">
+          <div class="placeholder-icon">🎬</div>
+          <span>Short / Reel #1</span>
+          <small style="font-weight:400; margin-top:6px; font-size:12px;">(Insérez votre vidéo ici)</small>
+        </div>
+        <div class="placeholder-item" style="height: 360px; aspect-ratio: 9/16; max-width: 270px; margin: 0 auto;">
+          <div class="placeholder-icon">🎬</div>
+          <span>Short / Reel #2</span>
+          <small style="font-weight:400; margin-top:6px; font-size:12px;">(Insérez votre vidéo ici)</small>
+        </div>
       </div>
     </div>
   </section>
   <!-- ========== FIN MÉDIAS ========== -->
 
   <!-- ========== DÉBUT CONTACT ========== -->
-  <section id="contact" class="section" style="background: var(--bg-light); max-width: 100%;">
-    <div style="max-width: 1200px; margin: 0 auto;">
+  <section id="contact" class="section bg-bloc-contact">
+    <div class="section-inner">
       <h2 class="section-title">Contactez-nous</h2>
       <p class="section-subtitle">Disponibles 24h/24 et 7j/7 pour discuter de votre futur site.</p>
       
@@ -650,28 +673,28 @@
           <div class="contact-item">
             <h4>WhatsApp / Téléphone</h4>
             <a href="https://wa.me/21654160502" target="_blank">+216 54 160 502</a>
-            <p style="font-size: 14px; font-weight: 400; color: var(--text-muted); margin-top: 4px;">Réponse garantie 24h/24</p>
+            <p style="font-size: 13px; font-weight: 400; color: var(--text-muted); margin-top: 4px;">Réponse garantie 24h/24</p>
           </div>
           <div class="contact-item">
             <h4>E-mail</h4>
             <a href="mailto:397bshtecommercial@gmail.com">397bshtecommercial@gmail.com</a>
           </div>
-          <div class="contact-item">
+          <div class="contact-item" style="margin-bottom: 0;">
             <h4>Engagement</h4>
-            <p style="font-size: 16px; font-weight: 500;">Maquette personnalisée envoyée sous 24 heures après votre demande.</p>
+            <p style="font-size: 14px; font-weight: 500;">Maquette personnalisée envoyée sous 24 heures après votre demande.</p>
           </div>
         </div>
 
         <div class="contact-form-placeholder">
-          <h3 style="margin-bottom: 16px;">Formulaire de contact</h3>
-          <p style="color: var(--text-muted); margin-bottom: 24px;">
+          <h3 style="margin-bottom: 12px;">Formulaire de contact</h3>
+          <p style="color: var(--text-muted); font-size: 13.5px; margin-bottom: 20px;">
             Ce formulaire est en cours de connexion à notre base de données sécurisée.<br>
             En attendant, utilisez le bouton WhatsApp ou l'e-mail ci-contre pour une réponse immédiate.
           </p>
-          <div style="display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin: 0 auto; opacity: 0.5;">
-            <input type="text" placeholder="Votre nom" disabled style="padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
-            <input type="email" placeholder="Votre e-mail" disabled style="padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
-            <textarea placeholder="Votre message" rows="4" disabled style="padding: 12px; border: 1px solid #ccc; border-radius: 8px;"></textarea>
+          <div style="display: flex; flex-direction: column; gap: 10px; max-width: 380px; margin: 0 auto; opacity: 0.5;">
+            <input type="text" placeholder="Votre nom" disabled style="padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px;">
+            <input type="email" placeholder="Votre e-mail" disabled style="padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px;">
+            <textarea placeholder="Votre message" rows="3" disabled style="padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px;"></textarea>
             <button class="btn btn-primary" disabled style="width: 100%; border: none; cursor: not-allowed;">Envoyer (Bientôt disponible)</button>
           </div>
         </div>
@@ -748,7 +771,7 @@
 
       [...text].forEach(char => {
         const span = document.createElement('span');
-        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.textContent = char === ' ' ? ' ' : char;
         span.className = 'slogan-letter';
         
         // Si c'est la lettre D majuscule, on lui donne la classe bleue
